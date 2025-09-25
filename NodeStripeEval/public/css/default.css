@@ -1,0 +1,22 @@
+/* Reset & base typography */
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', Arial, sans-serif; background:#f5f7fb; color:#2d3748; }
+body { line-height:1.4; }
+a { color:#2563eb; text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-border: #d1d5db;
+  --color-border-strong: #94a3b8;
+  --color-accent: #635bff; /* Stripe purple */
+  --color-accent-hover: #4b44d6;
+  --color-danger: #dc2626;
+  --radius-sm:4px;
+  --radius-md:8px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.06),0 1px 3px rgba(0,0,0,0.1);
+  --shadow-focus:0 0 0 3px rgba(99,91,255,0.35);
+}
+
+.hidden { display:none !important; }
+.visually-hidden { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }

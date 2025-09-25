@@ -1,0 +1,170 @@
+/* Layout for the payment form */
+.wrapper {
+    max-width: 420px;
+    margin: clamp(2rem, 5vh, 5rem) auto;
+    background: var(--color-bg);
+    padding: 2.25rem 2rem 2.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.wrapper h1 {
+    font-size: 1.35rem;
+    margin: 0 0 1.25rem;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.wrapper p.intro {
+    margin: -.75rem 0 1.75rem;
+    font-size: .9rem;
+    color: #4b5563;
+}
+
+/* Form elements */
+form#payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+label.form-label {
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #475569;
+    letter-spacing: .5px;
+}
+
+#card-element {
+    background: #f8fafc;
+    padding: .9rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+
+#card-element.StripeElement--focus {
+    border-color: var(--color-accent);
+    background: #fff;
+    box-shadow: var(--shadow-focus);
+}
+
+#card-element.StripeElement--invalid {
+    border-color: var(--color-danger);
+}
+
+/* Submit button */
+button#submit {
+    appearance: none;
+    border: none;
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: .95rem;
+    padding: .85rem 1.25rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    letter-spacing: .3px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .12);
+    transition: background .2s, transform .15s, box-shadow .2s;
+}
+
+button#submit:hover {
+    background: var(--color-accent-hover);
+}
+
+button#submit:active {
+    transform: translateY(1px);
+}
+
+button#submit:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+button#submit[disabled] {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* Error message */
+#error-message {
+    min-height: 1.1rem;
+    font-size: .8rem;
+    color: var(--color-danger);
+    font-weight: 500;
+}
+
+/* Helper / footer */
+.secure-note {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #64748b;
+    margin-top: .25rem;
+}
+
+.secure-note svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2;
+}
+
+footer.page-footer {
+    margin: 2rem 0 3rem;
+    text-align: center;
+    font-size: .7rem;
+    color: #94a3b8;
+}
+
+/* Responsive tweaks */
+@media (max-width:480px) {
+    .wrapper {
+        margin: 1.25rem 1rem 2.5rem;
+        padding: 1.5rem 1.25rem 2rem;
+    }
+}
+
+#amount {
+    color: #32325d;
+    font-size: 16px;
+}
+
+/* Inline amount field (label + input on same line) */
+.amount-row {
+    display: flex;
+    align-items: flex-end;
+    gap: .75rem;
+}
+
+.amount-row label.form-label {
+    margin: 0;
+    min-width: 95px; /* to align nicely */
+    line-height: 2.5;
+    display: flex;
+    align-items: center;
+}
+
+.amount-row #amount {
+    flex: 1;
+    padding: .55rem .65rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s;
+}
+
+.amount-row #amount:focus {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-focus);
+}

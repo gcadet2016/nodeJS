@@ -1,0 +1,41 @@
+<!-- To run this app:
+    1- run the node.js script: server.js
+    In WSL bash terminal: 
+        root@lggram:~/NodeJs/Paiement/NodeStripeEval# node server.js
+
+    2- In Windows browse the web page Linux -> Ubuntu\root\NodeJs\Paiement\NodeStripeEval\index.html
+    ou 
+    "\\wsl.localhost\Ubuntu\root\NodeJs\Paiement\NodeStripeEval\index.html"
+-->
+<!DOCTYPE html>
+<html lang="fr">
+
+    <head> <!-- MetaData -->
+        <meta charset="UTF-8">
+        <title>Pay by stripe</title>
+    <link rel="icon" type="image/png" href="../img/billets.png"/>
+        <!-- balises meta à compléter -->
+        <meta name="author" content="gcadet"/>
+        <link rel="stylesheet" type="text/css" href="css/default.css"/>
+        <link rel="stylesheet" type="text/css" href="css/global.css"/>
+        <script src="https://js.stripe.com/v3/"></script>
+    </head>
+
+    <body>
+        <main class="wrapper">
+            <h1>Paiement sécurisé</h1>
+            <p class="intro">Entrez les informations de votre carte pour finaliser votre commande (montant de démonstration 20,00 €).</p>
+            <form id="payment-form" novalidate>
+                <label class="form-label" for="card-element">Carte bancaire</label>
+                <div id="card-element" aria-label="Champ de carte" role="group"><!-- Stripe injecte le champ ici --></div>
+                <div id="error-message" aria-live="polite"></div>
+                <!-- ici le montant est inséré par le script stripe.js -->
+                <button id="submit" type="submit">Payer</button>
+                <div class="secure-note" aria-hidden="true">🔒 Paiement chiffré via Stripe</div>
+                <script src="stripe.js"></script>
+            </form>
+        </main>
+        <footer class="page-footer">Démo Stripe &mdash; Ne pas utiliser en production sans vérifications supplémentaires.</footer>
+    </body>
+
+</html>

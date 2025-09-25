@@ -1,0 +1,34 @@
+<!-- To run this app:
+    1- run the node.js script: stripeNodeJs.js
+    In WSL bash terminal: 
+        root@lggram:~/NodeJs/Paiement# node stripeNodeJs.js
+
+    2- In Windows browse the web page Linux -> Ubuntu\root\SolarPanelWebPortal\index.html
+    ou 
+    "\\wsl.localhost\Ubuntu\root\NodeJs\Paiement\payByStripe.html"
+-->
+<!DOCTYPE html>
+<html lang="fr">
+
+    <head> <!-- MetaData -->
+        <meta charset="UTF-8">
+        <title>Pay by stripe</title>
+        <link rel="icon" type="img/x-icon" href="img/billets.png"/>
+        <!-- balises meta à compléter -->
+        <meta name="author" content="gcadet"/>
+        <link rel="stylesheet" type="text/css" href="css/default.css"/>
+        <link rel="stylesheet" type="text/css" href="css/global.css"/>
+        <script src="https://js.stripe.com/v3/"></script>
+    </head>
+
+    <body>
+        <form id="payment-form">
+            <div id="card-element"><!-- Elements will create input elements here --></div>
+            <button id="submit">Pay</button>
+            <div id="error-message"><!-- Display error message to your customers here --></div>
+
+            <script src="js/payByStripe.js"></script>
+        </form>
+    </body>
+
+</html>
